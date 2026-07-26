@@ -1,0 +1,20 @@
+{
+  "name": "resumetailoringskill",
+  "version": "0.1.0",
+  "description": "Rebuild a resume from a rich personal work context for a specific job description - selection over paraphrase, with 21-factor ATS coverage and impact-first XYZ bullets.",
+  "author": {
+    "name": "Mohammed Furkhan Ali"
+  },
+  "homepage": "https://github.com/furkhan-ali-mo/resume_tailoring_skill",
+  "repository": "https://github.com/furkhan-ali-mo/resume_tailoring_skill",
+  "license": "MIT",
+  "keywords": [
+    "resume",
+    "cv",
+    "ats",
+    "job-search",
+    "cover-letter",
+    "career",
+    "skill"
+  ]
+}
