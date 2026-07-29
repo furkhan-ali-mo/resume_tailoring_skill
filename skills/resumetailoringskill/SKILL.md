@@ -127,10 +127,74 @@ appears in the resume). Call out factor 20 (location/work-model) and factor 21
 (work authorization/sponsorship) as explicit knockout flags. The Step 1 output is
 incomplete without this section.
 
-## 5. XYZ read-back
+### 4a. Hard-skills and soft-skills tables (MANDATORY)
+Under the keyword-placement heading, add **two more tables**, mirroring how
+matchers such as Jobscan score: **Hard skills** (high score impact) and **Soft
+skills** (medium score impact). Both use these columns:
+
+| Skill (exact JD spelling) | JD count | Planned resume count | True? | Where it is placed |
+|---|---|---|---|---|
+
+- **Skill (exact JD spelling)** - the phrase copied **verbatim** from the JD, with
+  modifiers stripped. See the extraction rules below.
+- **JD count** - occurrences of the phrase in the JD. Sort each table by this,
+  descending; frequency is a priority signal.
+- **Planned resume count** - literal occurrences in the resume as planned above.
+- **True?** - the truth gate. `Yes` / `No` / `Partial`.
+- **Where it is placed** - the exact section or bullet, or `SKIP - not true`.
+
+**Extraction rules for column 1:**
+1. **Strip the modifier, keep the noun phrase.** JDs dress skills up with
+   adjectives and matchers normalise them away. "Structured critical thinking and
+   creative problem solving" becomes `Critical thinking` and `Problem solving`.
+   Drop qualifiers like *structured, creative, clear, confident, strong, hands-on,
+   proven, excellent*. **Exception:** keep the word when it changes the skill's
+   identity rather than praising it - `Digital strategy` != `strategy`,
+   `Generative AI` != `AI`, `Service design` != `design`.
+2. **Use the JD's literal word, never a synonym.** Do not canonicalise the JD's
+   vocabulary. If the JD says `problem solutioning`, the table and the resume both
+   say `problem solutioning`. A synonym scores **zero**.
+3. **Keep hyphens and punctuation exactly as written.** `Go-To-Market` stays
+   `Go-To-Market`. Hyphenation is part of the string, and it is the safer
+   direction: many parsers split a hyphenated term into its parts, but not the
+   reverse. Case may be ignored; matching is case-insensitive.
+
+**Truth gate:** every skill with a planned count of 0 must be answered - has the
+user genuinely done this, per the work context? If **no**, mark `SKIP - not true`
+and leave it out. Never add a skill to chase a score. `SKIP` rows stay visible.
+
+**Placement preference:** put the keyword inside a Work Experience or Projects
+bullet that shows the work (ATS factor 5); the Skills lines are the fallback.
+**Prefer swapping a synonym already in the plan for the JD's exact phrase** over
+adding new text - it costs no lines against the one-page rule.
+
+**No stuffing.** Two to three natural occurrences is plenty. Aim for a 75-80%
+match, not 95 - over-optimisation is penalised and reads as machine-written.
+
+### 4b. LITERAL-MATCH RULE (applies to all three tables)
+**"Planned resume count" is a literal substring count of the exact column-1
+string, case-insensitive. Nothing else counts, ever.**
+
+An ATS does **keyword search, not semantic matching.** It does not read a bullet
+and conclude "this demonstrates the skill." It looks for the characters.
+
+- **Do NOT count a related phrase.** If column 1 is `Product requirements` and the
+  resume says `MVP requirements`, the count is **0**. If column 1 is `Prototyping`
+  and the resume says `designing`, the count is **0**. If column 1 is
+  `Gap analysis` and the resume says `gap checks`, the count is **0**. If column 1
+  is `Team-based` and the resume says `9-member team`, the count is **0**.
+- **Do NOT justify a count by pointing at a bullet that "shows" the skill.**
+- **Verify each count by searching the resume text for the exact string.** If you
+  cannot point at the literal characters, the count is **0**. When in doubt, 0.
+- **A 0 with a truth-gate `Yes` is an ACTION ITEM.** The "Where it is placed"
+  column must name the concrete edit that puts the literal string on the page, and
+  that edit must be made in the plan above before `changes.md` is finalised.
+
+## 5. XYZ read-back and word counts
 List every Work Experience and Projects bullet and confirm each (a) opens with an
-outcome, not a doing-verb, and (b) carries an impact (quantified where a real
-number exists, else qualitative). Paraphrase any that fail, then finalize.
+outcome, not a doing-verb, (b) carries an impact (quantified where a real number
+exists, else qualitative), and (c) **is within the word limits below**. Paraphrase
+any that fail, then finalize.
 
 ---
 
@@ -156,6 +220,27 @@ metric" when the real noun exists in the work context.
 
 **No em-dashes.** Use a spaced hyphen ` - ` everywhere. Em-dashes read as
 AI-generated.
+
+---
+
+## Hard word limits (enforced in `changes.md` and in the final resume)
+
+- **Every Work Experience bullet: max 37 words.**
+- **Every Projects bullet: max 37 words.**
+- **Every Skills text block (each category line): max 37 words.**
+- **Summary: under 65 words.**
+
+Counted **per block, individually, not averaged.** A bullet at 38 words is
+non-compliant and must be tightened before `changes.md` is finalised.
+
+**Why:** without a length rule, the one-page constraint is the only limit, so
+bullets grow until the page overflows and content has to be cut late. Enforcing
+length per block keeps the page budget predictable and forces tighter phrasing,
+which reads better to a recruiter anyway.
+
+**How to cut without losing the point:** drop qualifiers and connective padding,
+not facts. Keep the number, the real noun, and the mechanism. If a bullet still
+will not fit in 37 words, it is carrying two ideas - split it or cut the weaker one.
 
 ---
 
@@ -207,6 +292,8 @@ right-tab dates, spaced hyphens).
    the work context.
 
 **Final verification (before declaring done):** read back every Work Experience
-and Projects bullet; confirm each opens with an outcome and carries an impact;
-scan for banned openers and em-dashes; confirm one page. Fix any failure, then
-report.
+and Projects bullet; confirm each opens with an outcome, carries an impact, and is
+**within the 37-word limit** (summary under 65, each skills line under 37); scan
+for banned openers and em-dashes; re-check every table count against the finished
+resume text as a **literal substring match**; confirm one page. Fix any failure,
+then report.
